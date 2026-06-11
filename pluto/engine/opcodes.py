@@ -64,4 +64,4 @@ def OP_DXYN(opcode: int, engine: 'C8Engine'):
                 if engine.display[(y * engine.D_HEIGHT) + x]:
                     engine.registers[engine.FLAG_REG_IDX] = 1
 
-                engine.display[(y * engine.D_HEIGHT) + x] ^= 1
+                engine.display[(y * engine.D_WIDTH) + x] ^= 1

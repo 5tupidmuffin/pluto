@@ -52,12 +52,13 @@ class C8Engine:
         pass
 
     def fetch_opcode(self) -> int:
+        logger.debug(f"pc = {self.pc}")
         first_bit = self.memory[self.pc]
         second_bit = self.memory[self.pc + 1]
         self.pc += 2
         return (first_bit << 8) | second_bit
 
-    def cycle(self):
+    def cpu_cycle(self):
         opcode = self.fetch_opcode()
         logger.debug(f"processing opcode = {hex(opcode)}")
         opcode_handler = get_opcode_handler(opcode)
@@ -66,6 +67,7 @@ class C8Engine:
         logger.debug(f"opcode handler = {opcode_handler}")
         opcode_handler(opcode, self)
 
+    def timer_cycle(self):
         if self.delay_timer > 0:
             self.delay_timer -= 1
         if self.sound_timer > 0:

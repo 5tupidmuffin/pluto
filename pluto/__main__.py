@@ -3,6 +3,7 @@ import sys
 import time
 
 from pluto.engine.c8engine import C8Engine
+from pluto.ui import UI
 
 logging.basicConfig(level=logging.DEBUG)
 logger = logging.getLogger(__name__)
@@ -21,7 +22,7 @@ def run(engine: C8Engine):
     while True:
         start_time = time.time()
 
-        engine.cycle()
+        engine.cpu_cycle()
         engine.print_display()
 
         elapsed = time.time() - start_time
@@ -37,4 +38,5 @@ if __name__ == "__main__":
         exit(64)
     rom_data = get_rom_data(args[1])
     engine = C8Engine.load_rom(rom_data)
-    run(engine)
+    ui = UI(engine)
+    ui.start()
