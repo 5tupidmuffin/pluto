@@ -25,6 +25,7 @@ class C8Engine:
         self.delay_timer = 0
         self.sound_timer = 0
         self.display = [0] * (C8Engine.D_WIDTH * C8Engine.D_HEIGHT)
+        self.key_inputs = [0] * 16
 
     @staticmethod
     def load_rom(rom_data: bytes):
