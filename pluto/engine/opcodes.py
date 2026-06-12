@@ -175,16 +175,16 @@ def OP_8XY4(opcode: int, engine: 'C8Engine'):
     x = (opcode & 0x0F00) >> 8
     y = (opcode & 0x00F0) >> 4
     val = engine.registers[x] + engine.registers[y]
-    engine.registers[engine.FLAG_REG_IDX] = 1 if val > 255 else 0
     engine.registers[x] = val % 256
+    engine.registers[engine.FLAG_REG_IDX] = 1 if val > 255 else 0
 
 
 def OP_8XY5(opcode: int, engine: 'C8Engine'):
     x = (opcode & 0x0F00) >> 8
     y = (opcode & 0x00F0) >> 4
     val = engine.registers[x] - engine.registers[y]
-    engine.registers[engine.FLAG_REG_IDX] = 0 if val < 0 else 1
     engine.registers[x] = val % 256
+    engine.registers[engine.FLAG_REG_IDX] = 0 if val < 0 else 1
 
 
 def OP_8XY6(opcode: int, engine: 'C8Engine'):
@@ -209,8 +209,8 @@ def OP_8XY7(opcode: int, engine: 'C8Engine'):
     x = (opcode & 0x0F00) >> 8
     y = (opcode & 0x00F0) >> 4
     val = engine.registers[y] - engine.registers[x]
-    engine.registers[engine.FLAG_REG_IDX] = 0 if val < 0 else 1
     engine.registers[x] = val % 256
+    engine.registers[engine.FLAG_REG_IDX] = 0 if val < 0 else 1
 
 
 def OP_ANNN(opcode: int, engine: 'C8Engine'):
