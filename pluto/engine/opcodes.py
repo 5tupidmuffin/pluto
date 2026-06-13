@@ -238,6 +238,9 @@ def OP_DXYN(opcode: int, engine: 'C8Engine'):
                 x = pos_x + bit
                 y = pos_y + i
 
+                if x >= engine.D_WIDTH or y >= engine.D_HEIGHT:
+                    continue
+
                 if engine.display[(y * engine.D_HEIGHT) + x]:
                     engine.registers[engine.FLAG_REG_IDX] = 1
 
@@ -277,6 +280,7 @@ def OP_FX1E(opcode: int, engine: 'C8Engine'):
 
 
 def OP_FX0A(opcode: int, engine: 'C8Engine'):
+    # BUG: doenst pass the keypad test, results in "NOT RELEASED"
     if not any(engine.key_inputs):
         engine.pc -= 2
         return

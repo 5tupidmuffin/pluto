@@ -3,6 +3,8 @@ import tkinter as tk
 
 from pluto import config
 from pluto.engine.c8engine import C8Engine
+from pluto.ui.input import process_inputs
+from pluto.ui.sound import play_beep
 
 
 logger = logging.getLogger(__name__)
@@ -12,6 +14,7 @@ class UI:
     def __init__(self, engine: C8Engine):
         self._engine = engine
         self.__create_root_and_canvas()
+        process_inputs(self._root, self._engine.key_inputs)
 
     def __create_root_and_canvas(self):
         root = tk.Tk()
@@ -34,8 +37,10 @@ class UI:
         self._root.after(int(1000 / config.CPU_CYCLES_PER_SECOND), cpu_cb)
 
         def timer_cb():
+            if self._engine.sound_timer > 0:
+                play_beep()
             self._engine.timer_cycle()
-            self._root.after(int(1000 / config.TIMER_CYCLES_PER_SECOND))
+            self._root.after(int(1000 / config.TIMER_CYCLES_PER_SECOND), timer_cb)
         self._root.after(int(1000 / config.TIMER_CYCLES_PER_SECOND), timer_cb)
 
         self._canvas = canvas
