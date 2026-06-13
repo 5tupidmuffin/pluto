@@ -15,22 +15,6 @@ def get_rom_data(rom_path: str) -> bytes:
     return content
 
 
-def run(engine: C8Engine):
-    clock_speed = 60
-    cycle_time = 1.0 / clock_speed
-
-    while True:
-        start_time = time.time()
-
-        engine.cpu_cycle()
-        engine.print_display()
-
-        elapsed = time.time() - start_time
-        sleep_time = cycle_time - elapsed
-        if sleep_time > 0:
-            time.sleep(sleep_time)
-
-
 if __name__ == "__main__":
     args = sys.argv
     if len(args) != 2:

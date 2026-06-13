@@ -6,87 +6,6 @@ if TYPE_CHECKING:
     from pluto.engine.c8engine import C8Engine
 
 
-def eighth_handler(opcode: int, engine: 'C8Engine'):
-    last_nibble = opcode & 0x000F
-    OPCODE_TO_HANDLER_MAP = {
-        0x0: OP_8XY0,
-        0x1: OP_8XY1,
-        0x2: OP_8XY2,
-        0x3: OP_8XY3,
-        0x4: OP_8XY4,
-        0x5: OP_8XY5,
-        0x6: OP_8XY6,
-        0x7: OP_8XY7,
-        0xE: OP_8XYE,
-    }
-    handler = OPCODE_TO_HANDLER_MAP.get(last_nibble)
-    if not handler:
-        raise ValueError(f"handler not found for opcode = {hex(opcode)}")
-    return handler(opcode, engine)
-
-
-def fourteenth_handler(opcode: int, engine: 'C8Engine'):
-    last_2_nibbles = opcode & 0x00FF
-    match last_2_nibbles:
-        case 0x9E:
-            return OP_EX9E(opcode, engine)
-        case 0xA1:
-            return OP_EXA1(opcode, engine)
-        case _:
-            raise ValueError(f"handler not found for opcode = {hex(opcode)}")
-
-
-def fifteenth_handler(opcode: int, engine: 'C8Engine'):
-    last_2_nibbles = opcode & 0x00FF
-    match last_2_nibbles:
-        case 0x07:
-            return OP_FX07(opcode, engine)
-        case 0x15:
-            return OP_FX15(opcode, engine)
-        case 0x18:
-            return OP_FX18(opcode, engine)
-        case 0x1E:
-            return OP_FX1E(opcode, engine)
-        case 0x0A:
-            return OP_FX0A(opcode, engine)
-        case 0x29:
-            return OP_FX29(opcode, engine)
-        case 0x33:
-            return OP_FX33(opcode, engine)
-        case 0x55:
-            return OP_FX55(opcode, engine)
-        case 0x65:
-            return OP_FX65(opcode, engine)
-
-
-def get_opcode_handler(opcode: int) -> Callable[[int, 'C8Engine'], None] | None:
-    if opcode == 0x00E0:
-        return OP_00E0
-    elif opcode == 0x00EE:
-        return OP_00EE
-
-    OP_CODE_TO_HANDLER_MAP = {
-        0x1: OP_1NNN,
-        0x2: OP_2NNN,
-        0x3: OP_3XNN,
-        0x4: OP_4XNN,
-        0x5: OP_5XY0,
-        0x6: OP_6XNN,
-        0x7: OP_7XNN,
-        0x8: eighth_handler,
-        0x9: OP_9XY0,
-        0xA: OP_ANNN,
-        0xC: OP_CXNN,
-        0xD: OP_DXYN,
-        0xE: fourteenth_handler,
-        0xF: fifteenth_handler,
-    }
-
-    first_nibble = (opcode & 0xF000) >> 12
-    handler = OP_CODE_TO_HANDLER_MAP.get(first_nibble)
-    return handler
-
-
 def OP_00E0(_: int, engine: 'C8Engine'):
     engine.display = [0] * (engine.D_HEIGHT * engine.D_WIDTH)
 
@@ -317,3 +236,83 @@ def OP_FX33(opcode: int, engine: 'C8Engine'):
     engine.memory[engine.idx_register + 1] = num % 10
     num //= 10
     engine.memory[engine.idx_register] = num % 10
+
+
+OPCODE_TO_HANDLER_MAP = {
+    0x0: OP_8XY0,
+    0x1: OP_8XY1,
+    0x2: OP_8XY2,
+    0x3: OP_8XY3,
+    0x4: OP_8XY4,
+    0x5: OP_8XY5,
+    0x6: OP_8XY6,
+    0x7: OP_8XY7,
+    0xE: OP_8XYE,
+}
+def eighth_handler(opcode: int, engine: 'C8Engine'):
+    last_nibble = opcode & 0x000F
+    handler = OPCODE_TO_HANDLER_MAP.get(last_nibble)
+    if not handler:
+        raise ValueError(f"handler not found for opcode = {hex(opcode)}")
+    return handler(opcode, engine)
+
+
+def fourteenth_handler(opcode: int, engine: 'C8Engine'):
+    last_2_nibbles = opcode & 0x00FF
+    match last_2_nibbles:
+        case 0x9E:
+            return OP_EX9E(opcode, engine)
+        case 0xA1:
+            return OP_EXA1(opcode, engine)
+        case _:
+            raise ValueError(f"handler not found for opcode = {hex(opcode)}")
+
+
+def fifteenth_handler(opcode: int, engine: 'C8Engine'):
+    last_2_nibbles = opcode & 0x00FF
+    match last_2_nibbles:
+        case 0x07:
+            return OP_FX07(opcode, engine)
+        case 0x15:
+            return OP_FX15(opcode, engine)
+        case 0x18:
+            return OP_FX18(opcode, engine)
+        case 0x1E:
+            return OP_FX1E(opcode, engine)
+        case 0x0A:
+            return OP_FX0A(opcode, engine)
+        case 0x29:
+            return OP_FX29(opcode, engine)
+        case 0x33:
+            return OP_FX33(opcode, engine)
+        case 0x55:
+            return OP_FX55(opcode, engine)
+        case 0x65:
+            return OP_FX65(opcode, engine)
+
+
+OP_CODE_TO_HANDLER_MAP = {
+    0x1: OP_1NNN,
+    0x2: OP_2NNN,
+    0x3: OP_3XNN,
+    0x4: OP_4XNN,
+    0x5: OP_5XY0,
+    0x6: OP_6XNN,
+    0x7: OP_7XNN,
+    0x8: eighth_handler,
+    0x9: OP_9XY0,
+    0xA: OP_ANNN,
+    0xC: OP_CXNN,
+    0xD: OP_DXYN,
+    0xE: fourteenth_handler,
+    0xF: fifteenth_handler,
+}
+def get_opcode_handler(opcode: int) -> Callable[[int, 'C8Engine'], None] | None:
+    if opcode == 0x00E0:
+        return OP_00E0
+    elif opcode == 0x00EE:
+        return OP_00EE
+
+    first_nibble = (opcode & 0xF000) >> 12
+    handler = OP_CODE_TO_HANDLER_MAP.get(first_nibble)
+    return handler
