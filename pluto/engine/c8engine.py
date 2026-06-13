@@ -49,11 +49,7 @@ class C8Engine:
 
         logger.debug(basic_display)
 
-    def process_keyboard_input(self, key: str):
-        pass
-
     def fetch_opcode(self) -> int:
-        logger.debug(f"pc = {self.pc}")
         first_bit = self.memory[self.pc]
         second_bit = self.memory[self.pc + 1]
         self.pc += 2

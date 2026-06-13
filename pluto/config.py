@@ -1,5 +1,11 @@
 SCREEN_SCALE = 10
 
+
+# retro green
+# BACKGROUND_COLOR = "#14250d"
+# FOREGROUND_COLOR = "#1bbc68"
+
+# retro orange
 BACKGROUND_COLOR = "#2b1b0a"
 FOREGROUND_COLOR = "#e89023"
 
